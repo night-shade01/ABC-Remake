@@ -460,6 +460,30 @@
   .to-top svg{width:16px;height:16px}
   @media (max-width:1020px){.footer-grid{grid-template-columns:1fr 1fr}}
   @media (max-width:560px){.footer-grid{grid-template-columns:1fr}}
+
+  /* ---------- applications & contact ---------- */
+  .forms-section{background:var(--sand)}
+  .forms-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+  .forms-intro h2{font-size:clamp(2.2rem,4.6vw,3.5rem);text-transform:uppercase;margin:.6rem 0 1rem}
+  .forms-intro h2 em{font-style:normal;color:var(--red)}
+  .forms-intro>p{color:var(--ink-2);margin-bottom:1.4rem}
+  .form-opportunities{display:grid;gap:.8rem}
+  .form-opportunity{padding:1rem 1.1rem;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+  .form-opportunity strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:1.2rem;text-transform:uppercase}
+  .form-opportunity span{color:var(--ink-2);font-size:.94rem}
+  .application-form{padding:clamp(1.3rem,3vw,2rem);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm)}
+  .form-fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .form-field{display:grid;gap:.4rem}
+  .form-field.full{grid-column:1/-1}
+  .form-field label{font-weight:700;font-size:.94rem}
+  .form-field input,.form-field select,.form-field textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:var(--r-sm);padding:.7rem .8rem;background:var(--paper);color:var(--ink);font:inherit}
+  .form-field textarea{min-height:130px;resize:vertical}
+  .form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:3px solid color-mix(in srgb,var(--red) 35%,transparent);border-color:var(--red)}
+  .form-note{font-size:.88rem;color:var(--ink-2);margin:1rem 0}
+  .form-status{min-height:1.5rem;margin-top:.8rem;color:var(--red-ink);font-weight:600}
+  .form-honeypot{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media (max-width:800px){.forms-grid{grid-template-columns:1fr}}
+  @media (max-width:560px){.form-fields{grid-template-columns:1fr}.form-field.full{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -504,9 +528,9 @@
       <nav class="main" aria-label="Main navigation">
         <a href="#about">About Us</a>
         <a href="#programs">Get Involved</a>
+        <a href="#forms">Applications &amp; Forms</a>
         <a href="#center">Training Center</a>
         <a href="#events">Events</a>
-        <a href="https://activeboysinchrist.org/applications-forms/" target="_blank" rel="noopener">Applications &amp; Forms</a>
         <a href="#contact">Contact Us</a>
       </nav>
       <a class="btn btn-red" href="https://activeboysinchrist.org/donations/youth-training-center/" target="_blank" rel="noopener">
@@ -519,11 +543,12 @@
     </div>
     <div class="mobile-menu" id="mobileMenu">
       <a href="#about">About Us</a>
-      <a href="#programs">Get Involved</a>
-      <a href="#skills">Programs &amp; Skills</a>
+<a href="#programs">Get Involved</a>
+        <a href="#forms">Applications &amp; Forms</a>
+        <a href="#skills">Programs &amp; Skills</a>
       <a href="#center">Youth Training Center</a>
       <a href="#events">Events</a>
-      <a href="https://activeboysinchrist.org/applications-forms/" target="_blank" rel="noopener">Applications &amp; Forms</a>
+      <a href="#forms">Applications &amp; Forms</a>
       <a href="#contact">Contact Us</a>
       <a class="btn btn-red" href="https://activeboysinchrist.org/donations/youth-training-center/" target="_blank" rel="noopener">Donate Now</a>
     </div>
@@ -997,6 +1022,47 @@
     </div>
   </section>
 
+  <!-- Applications & contact -->
+  <section class="forms-section" id="forms">
+    <div class="wrap forms-grid">
+      <div class="forms-intro">
+        <span class="kicker">Take the next step</span>
+        <h2>Get involved.<br /><em>Build your future.</em></h2>
+        <p>Apply for a youth opportunity, volunteer your time, explore sponsorship, or ask us a question. Tell us what you are interested in and our team will follow up.</p>
+        <div class="form-opportunities">
+          <div class="form-opportunity"><strong>Youth workforce placement</strong><span>Paid, hands-on learning and job shadowing for ages 16–24.</span></div>
+          <div class="form-opportunity"><strong>Volunteer &amp; mentor</strong><span>Support youth through mentorship, tutoring, programs, and events.</span></div>
+          <div class="form-opportunity"><strong>Partner or sponsor</strong><span>Help expand access to skilled trades, STEM, and life skills.</span></div>
+        </div>
+      </div>
+      <form class="application-form" id="interestForm">
+        <div class="form-fields">
+          <div class="form-field full">
+            <label for="inquiryType">I&apos;m interested in <span aria-hidden="true">*</span></label>
+            <select id="inquiryType" name="Interest" required>
+              <option value="">Choose an option</option>
+              <option>Youth workforce placement (ages 16–24)</option>
+              <option>Summer or youth program</option>
+              <option>Volunteer or mentor</option>
+              <option>Sponsor or community partnership</option>
+              <option>General question</option>
+            </select>
+          </div>
+          <div class="form-field"><label for="fullName">Your name <span aria-hidden="true">*</span></label><input id="fullName" name="Name" autocomplete="name" required /></div>
+          <div class="form-field"><label for="email">Email address <span aria-hidden="true">*</span></label><input id="email" name="Email" type="email" autocomplete="email" required /></div>
+          <div class="form-field"><label for="phone">Phone (optional)</label><input id="phone" name="Phone" type="tel" autocomplete="tel" /></div>
+          <div class="form-field"><label for="ageRange">Age range (optional)</label><select id="ageRange" name="Age range"><option value="">Prefer not to say</option><option>Under 16</option><option>16–17</option><option>18–24</option><option>25 or older</option></select></div>
+          <div class="form-field full"><label for="message">How can we help? <span aria-hidden="true">*</span></label><textarea id="message" name="Message" required maxlength="2000" placeholder="Share a little about what you are looking for."></textarea></div>
+          <div class="form-honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
+        </div>
+        <p class="form-note">Please don&apos;t include sensitive personal or medical information. Submitting opens your email app with your message addressed to ABC Youth; your request is sent only after you press Send there.</p>
+        <button class="btn btn-red" type="submit">Prepare my message
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
 </main>
 
 <!-- Footer -->
@@ -1035,10 +1101,10 @@
       <div>
         <h4>On our full site</h4>
         <ul>
-          <li><a href="https://activeboysinchrist.org/applications-forms/" target="_blank" rel="noopener">Applications &amp; Forms</a></li>
+          <li><a href="#forms">Applications &amp; Forms</a></li>
           <li><a href="https://activeboysinchrist.org/summer/" target="_blank" rel="noopener">Summer Program</a></li>
-          <li><a href="https://activeboysinchrist.org/volunteer-2/" target="_blank" rel="noopener">Volunteer</a></li>
-          <li><a href="https://activeboysinchrist.org/sponsor/" target="_blank" rel="noopener">Become a Sponsor</a></li>
+          <li><a href="#forms">Volunteer</a></li>
+          <li><a href="#forms">Become a Sponsor</a></li>
           <li><a href="https://activeboysinchrist.org/contact-us/" target="_blank" rel="noopener">Contact Page</a></li>
         </ul>
       </div>
@@ -1107,8 +1173,8 @@
   var count = document.getElementById("slideCount");
   var idx = 0, timer = null, DELAY = 6500;
   var CTAS = [
-    { t1:"Partner with us",    h1:"https://activeboysinchrist.org/sponsor/", x1:true,  t2:"Learn more",       h2:"#about",   x2:false },
-    { t1:"Join the program",   h1:"https://activeboysinchrist.org/summer/",  x1:true,  t2:"See all programs", h2:"#programs", x2:false },
+    { t1:"Partner with us",    h1:"#forms", x1:false,  t2:"Learn more",       h2:"#about",   x2:false },
+    { t1:"Join the program",   h1:"#forms",  x1:false,  t2:"See all programs", h2:"#programs", x2:false },
     { t1:"See the vision",     h1:"#center",                                 x1:false, t2:"Donate to the center", h2:"https://activeboysinchrist.org/donations/youth-training-center/", x2:true }
   ];
   var cta1 = document.getElementById("heroCta1"), cta2 = document.getElementById("heroCta2");
@@ -1197,6 +1263,27 @@
       btn.setAttribute("aria-pressed","true");
       tierText.innerHTML = rewards[btn.getAttribute("data-tier")] || "";
     });
+  });
+
+  /* Interest form: prepare a message in the visitor's email app */
+  var interestForm = document.getElementById("interestForm");
+  interestForm.addEventListener("submit", function(event){
+    event.preventDefault();
+    var website = document.getElementById("website");
+    if (website.value) return;
+    if (!interestForm.reportValidity()) return;
+    var data = new FormData(interestForm);
+    var subject = "ABC Youth inquiry: " + data.get("Interest");
+    var body = [
+      "Interest: " + data.get("Interest"),
+      "Name: " + data.get("Name"),
+      "Email: " + data.get("Email"),
+      "Phone: " + (data.get("Phone") || "Not provided"),
+      "Age range: " + (data.get("Age range") || "Not provided"),
+      "\\nMessage:\\n" + data.get("Message")
+    ].join("\\n");
+    document.getElementById("formStatus").textContent = "Your email app will open with this message ready. Review it and press Send to contact ABC Youth.";
+    window.location.href = "mailto:contact@activeboysinchrist.org?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   });
 
   /* Back to top + year */
